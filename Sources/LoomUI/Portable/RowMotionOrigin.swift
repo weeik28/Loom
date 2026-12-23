@@ -46,6 +46,49 @@ struct LoomRowMotionOrigin: Equatable {
     }
 }
 
+extension LoomRowPlaces {
+    init?(of list: Element, in scroll: Element) {
+        offsets = list.rowOffsets
+        heights = list.rowHeightList
+        self.scroll = scroll.scrollOffset.y
+        guard list.rowCount > 0, offsets.count == list.rowCount, heights.count == list.rowCount else { return nil }
+    }
+}
+
+struct LoomRowMotionSnapshot {
+    let scroll: Element
+    let list: Element
+    let until: Double
+    private let top: CGFloat
+    private let places: LoomRowPlaces
+    private let rows: [Value: Element]
+
+    init?(of list: Element, in scroll: Element, top: CGFloat, until: Double) {
+        guard list.offsetsLaidOut, let places = LoomRowPlaces(of: list, in: scroll) else { return nil }
+        self.scroll = scroll
+        self.list = list
+        self.until = until
+        self.top = top
+        self.places = places
+        var rows: [Value: Element] = [:]
+        for row in list.children where row.key != .null { rows[row.key] = row }
+        self.rows = rows
+    }
+
+    var placesNow: LoomRowPlaces? {
+        LoomRowPlaces(of: list, in: scroll).flatMap { $0.offsets.count == places.offsets.count ? $0 : nil }
+    }
+
+    func origin(to now: LoomRowPlaces, anchor: Int?) -> LoomRowMotionOrigin? {
+        LoomRowMotionOrigin(from: places, to: now, top: top, anchor: anchor)
+    }
+
+    func resizedAnchor(of origin: LoomRowMotionOrigin) -> (old: Element, key: Value)? {
+        guard origin.resizesAnchor, let row = list.children.first(where: { $0.locals.last?.asInt == origin.anchor }), let old = rows[row.key] else { return nil }
+        return (old, row.key)
+    }
+}
+
 struct LoomRowMotionLinger {
     let origin: LoomRowMotionOrigin
     let start: Double
