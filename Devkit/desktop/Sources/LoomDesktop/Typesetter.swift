@@ -31,6 +31,7 @@ final class TextBlock {
     private let indent: Double
     private let bounds: [Range<Int>]
     private let rightToLeft: [Bool]
+    private var ellipsis: Range<Int>?
     var stamp = 0
 
     fileprivate init(_ key: Typesetter.Key, shaper: HostTextShaper) {
@@ -92,7 +93,9 @@ final class TextBlock {
         loom_text_base(face.family, Float(face.size), Float(face.weight), face.tabular ? 8 : 0, ink.packed)
         var bounds = flow.lines.map { byte($0.characterRange.location)..<end($0) }
         for (line, bytes) in zip(flow.lines, bounds) {
-            loom_text_line(UInt32(bytes.lowerBound), UInt32(bytes.upperBound), line.cut != nil, UInt32(byte(line.cut?.lowerBound ?? 0)), UInt32(byte(line.cut?.upperBound ?? 0)))
+            let cut = line.cut.map { byte($0.lowerBound)..<byte($0.upperBound) }
+            loom_text_line(UInt32(bytes.lowerBound), UInt32(bytes.upperBound), cut != nil, UInt32(cut?.lowerBound ?? 0), UInt32(cut?.upperBound ?? 0))
+            if shortens, let cut, !cut.isEmpty, flow.truncationSource?.runsLeftToRight == true { ellipsis = cut }
         }
         var size = flow.size
         if key.editing, isHardEnd, !flow.truncated, bounds.count < limit {
@@ -152,7 +155,11 @@ final class TextBlock {
     }
 
     private func rect(_ line: Int, _ bytes: Range<Int>, lineEnd: Int, at: CGPoint) -> CGRect {
-        let left = x(line, bytes.lowerBound), right = bytes.upperBound == lineEnd ? widths[line] : x(line, bytes.upperBound)
+        func edge(_ byte: Int) -> Double {
+            if let ellipsis, byte == ellipsis.lowerBound { return extent(line, ellipsis).left }
+            return x(line, byte)
+        }
+        let left = edge(bytes.lowerBound), right = bytes.upperBound == lineEnd ? widths[line] : edge(bytes.upperBound)
         return CGRect(x: Double(at.x) + min(left, right), y: Double(at.y) + baselines[line] - ascent,
                       width: abs(right - left), height: ascent + descent)
     }

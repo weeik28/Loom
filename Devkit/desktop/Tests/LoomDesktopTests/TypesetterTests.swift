@@ -93,6 +93,39 @@ final class TypesetterTests: XCTestCase {
         XCTAssertGreaterThan(block("one\ntwo", width: 300, limit: 1).widths[0], block("one").widths[0])
     }
 
+    func testLeadingEllipsisBelongsToTheFirstHiddenCharacter() throws {
+        for first in ["A", "🐈", "🧑‍💻"] {
+            let text = first + "BCDEFGHIJKLMNOPQRSTUVWXYZ"
+            let made = block(text, width: 90, limit: 1, .start)
+            XCTAssertTrue(made.truncated)
+            let end = first.utf8.count
+            let token = try XCTUnwrap(made.rects(0, end).first)
+            XCTAssertEqual(token.minX, 0)
+            XCTAssertEqual(token.width, block("…").widths[0], accuracy: 0.01)
+            let hidden = try XCTUnwrap(made.rects(end, end + 2).first)
+            XCTAssertEqual(hidden.width, 0)
+            let rest = try XCTUnwrap(made.rects(end, text.utf8.count).first)
+            XCTAssertEqual(rest.minX, token.maxX)
+            let whole = try XCTUnwrap(made.rects(0, text.utf8.count).first)
+            XCTAssertEqual(whole.minX, 0)
+            XCTAssertEqual(whole.width, made.widths[0])
+        }
+    }
+
+    func testMiddleEllipsisDoesNotExtendThePrecedingRange() throws {
+        let text = String(repeating: "M", count: 32)
+        let made = block(text, width: 110, limit: 1, .middle)
+        let center = made.widths[0] / 2
+        let cut = made.byte(0, center - block("…").widths[0] / 4)
+        let prefix = try XCTUnwrap(made.rects(0, cut).first)
+        let token = try XCTUnwrap(made.rects(cut, cut + 1).first)
+        XCTAssertEqual(prefix.maxX, token.minX)
+        XCTAssertEqual(token.midX, center, accuracy: 0.01)
+        XCTAssertEqual(token.width, block("…").widths[0], accuracy: 0.01)
+        let hidden = try XCTUnwrap(made.rects(cut + 1, cut + 2).first)
+        XCTAssertEqual(hidden.width, 0)
+    }
+
     func testLinesJoinedInOneRowAreMeasuredAsTheyAreDrawn() {
         let text = "Mara\n\nTy\noffice"
         for truncation in [Typesetter.Truncation.middle, .start] {
