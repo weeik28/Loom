@@ -138,18 +138,24 @@ impl Drawing {
         while !self.groups.is_empty() {
             self.close();
         }
-        if tint & 0xff > 0 {
-            let [r, g, b, a] = tint.to_be_bytes().map(u32::from);
-            let inks: [[u8; 4]; 256] = std::array::from_fn(|cover| {
-                let alpha = a * cover as u32;
-                [r, g, b, 255].map(|channel| ((channel * alpha + 32512) / 65025) as u8)
-            });
-            for pixel in self.map.data_mut().as_chunks_mut::<4>().0 {
-                *pixel = inks[usize::from(pixel[3])];
-            }
-        }
         let (width, height) = (self.map.width(), self.map.height());
-        soft::bitmap(width, height, self.map.take())
+        let mut pixels = self.map.take();
+        if tint & 0xff == 0 {
+            return soft::bitmap(width, height, pixels);
+        }
+        let [r, g, b, a] = tint.to_be_bytes().map(u32::from);
+        let mut inks = [None; 256];
+        for pixel in pixels.as_chunks_mut::<4>().0 {
+            let cover = pixel[3];
+            *pixel = *inks[usize::from(cover)].get_or_insert_with(|| {
+                let alpha = a * u32::from(cover);
+                let mut ink = [r, g, b, 255].map(|channel| ((channel * alpha + 32512) / 65025) as u8);
+                gpui::swap_rgba_pa_to_bgra(&mut ink);
+                ink
+            });
+        }
+        let frame = ImageFrame::from_bgra(width, height, pixels, Duration::ZERO).ok()?;
+        Some(Arc::new(RenderImage::from_frames([frame])))
     }
 }
 
@@ -489,6 +495,22 @@ mod tests {
         });
         near(at(5, 5), [0, 255, 0, 128], 1);
         near(at(15, 5), [0, 255, 0, 64], 1);
+    }
+
+    #[test]
+    fn tint_matches_premultiplied_drawing_for_every_alpha_and_coverage() {
+        for alpha in 1..=255 {
+            let mut drawing = Drawing::new(256, 1).unwrap();
+            let mut expected = Vec::with_capacity(256 * 4);
+            for (cover, pixel) in drawing.map.data_mut().as_chunks_mut::<4>().0.iter_mut().enumerate() {
+                let cover = cover as u32;
+                *pixel = [0, 0, 0, cover as u8];
+                expected.extend([37, 122, 228, 255].map(|channel| ((channel * alpha * cover + 32512) / 65025) as u8));
+            }
+            let reference = soft::bitmap(256, 1, expected).unwrap();
+            let image = drawing.finish(0x257ae400 | alpha).unwrap();
+            assert_eq!(image.as_bytes(0), reference.as_bytes(0), "alpha {alpha}");
+        }
     }
 
     #[test]
