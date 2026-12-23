@@ -1,0 +1,132 @@
+{
+ "benches": {
+  "chatlist-hover-sweep": {
+   "busy": false,
+   "failed": {},
+   "growth": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "heap": 19,
+   "tracks": {
+    "dropped": {
+     "batches": [
+      [
+       0
+      ]
+     ]
+    },
+    "energy": {
+     "batches": [
+      [
+       0.934,
+       0.626,
+       0.96,
+       0.79,
+       0.886
+      ]
+     ]
+    },
+    "gpu": {
+     "batches": [
+      [
+       1.141,
+       1.149,
+       1.127,
+       1.15,
+       1.132
+      ]
+     ]
+    },
+    "idle": {
+     "batches": [
+      [
+       0.117
+      ]
+     ]
+    },
+    "instructions": {
+     "batches": [
+      [
+       5.012,
+       5.008,
+       5.011,
+       5.005,
+       5.005
+      ]
+     ]
+    },
+    "memory": {
+     "batches": [
+      [
+       142.814,
+       143.001,
+       144.095,
+       144.267,
+       144.282
+      ]
+     ]
+    },
+    "mirror": {
+     "batches": [
+      [
+       0.667
+      ]
+     ]
+    },
+    "settled-memory": {
+     "batches": [
+      [
+       140.4,
+       144.2,
+       144.3,
+       144.3,
+       144.3
+      ]
+     ]
+    },
+    "submissions": {
+     "batches": [
+      [
+       1
+      ]
+     ]
+    },
+    "time": {
+     "batches": [
+      [
+       1.284,
+       1.443,
+       1.308,
+       1.311,
+       1.187
+      ]
+     ],
+     "p95": [
+      [
+       3.387,
+       3.545,
+       3.715,
+       3.436,
+       3.329
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "commit": "62d65d5cec063067e3388038e257c941195d0890",
+ "date": "2026-12-23",
+ "machine": {
+  "cores": 10,
+  "load": 3.15,
+  "model": "Apple M4",
+  "system": "macOS-27.2.1-arm64-arm-64bit"
+ },
+ "platform": "macos-gpui",
+ "repository": "TelegramMessenger/Loom",
+ "schema": 1
+}

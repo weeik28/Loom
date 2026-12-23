@@ -1,0 +1,1074 @@
+{
+  "meta": {
+    "base": {
+      "loom": "62d65d5cec063067e3388038e257c941195d0890",
+      "gpui": "27502139ee8f0ed84aa83819627534955d10ee53",
+      "bundle": "df9f50051a01bdd523d0f88f8cd1a988691f0f9e271867e2377854020f8e75aa"
+    },
+    "new": {
+      "loom": "d7c97fa3648a41cc36eb329276bd806a65d5a1b1",
+      "gpui": "21dbea9e6d805969700f9cf62b4595d7b9be5f61",
+      "bundle": "2edcc20b6f98217f11bc11c6316afbf1bbd4da38dd88693b4a939dae4363e2e5"
+    },
+    "layoutBench": "7e99d18aa435b9701df419dac8847a90b68983862a654473f40ec4c6117cd8d0",
+    "machine": {
+      "model": "Apple M4",
+      "system": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 10
+    }
+  },
+  "results": {
+    "chatlist-hover-sweep": {
+      "tracks": {
+        "dropped": {
+          "track": "dropped",
+          "before": {
+            "median": 0,
+            "p95": 0,
+            "noise": 0
+          },
+          "after": {
+            "median": 0,
+            "p95": 0,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0
+        },
+        "energy": {
+          "track": "energy",
+          "before": {
+            "median": 0.854,
+            "p95": 1.568,
+            "noise": 0.6399
+          },
+          "after": {
+            "median": 0.885,
+            "p95": 0.966,
+            "noise": 0.1673
+          },
+          "result": "same",
+          "gain": -0.03629976580796246,
+          "noise": 0.6399
+        },
+        "gpu": {
+          "track": "gpu",
+          "before": {
+            "median": 1.135,
+            "p95": 1.182,
+            "noise": 0.0839
+          },
+          "after": {
+            "median": 1.132,
+            "p95": 1.186,
+            "noise": 0.028
+          },
+          "result": "same",
+          "gain": 0.002643171806167466,
+          "noise": 0.0839
+        },
+        "idle": {
+          "track": "idle",
+          "before": {
+            "median": 0.083,
+            "p95": 0.083,
+            "noise": 0
+          },
+          "after": {
+            "median": 0.117,
+            "p95": 0.117,
+            "noise": 0
+          },
+          "result": "worse",
+          "gain": -0.40963855421686746
+        },
+        "instructions": {
+          "track": "instructions",
+          "before": {
+            "median": 4.888,
+            "p95": 4.91,
+            "noise": 0.0014
+          },
+          "after": {
+            "median": 5.026,
+            "p95": 5.033,
+            "noise": 0.0021
+          },
+          "result": "worse",
+          "gain": -0.028232405891980283,
+          "noise": 0.0021
+        },
+        "memory": {
+          "track": "memory",
+          "before": {
+            "median": 146.22,
+            "p95": 156.423,
+            "noise": 0.0268
+          },
+          "after": {
+            "median": 144.376,
+            "p95": 144.517,
+            "noise": 0.0034
+          },
+          "result": "same",
+          "gain": 0.012611133907810101,
+          "noise": 0.0268
+        },
+        "mirror": {
+          "track": "mirror",
+          "before": {
+            "median": 0.65,
+            "p95": 0.65,
+            "noise": 0
+          },
+          "after": {
+            "median": 0.669,
+            "p95": 0.669,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": -0.02923076923076917
+        },
+        "settled-memory": {
+          "track": "settled-memory",
+          "before": {
+            "median": 146.2,
+            "p95": 156.3,
+            "noise": 0.0
+          },
+          "after": {
+            "median": 144.4,
+            "p95": 144.5,
+            "noise": 0.0024
+          },
+          "result": "same",
+          "gain": 0.012311901504787892,
+          "noise": 0.0024
+        },
+        "submissions": {
+          "track": "submissions",
+          "before": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "after": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.0
+        },
+        "time": {
+          "track": "time",
+          "before": {
+            "median": 1.3,
+            "p95": 3.493,
+            "noise": 0.3905
+          },
+          "after": {
+            "median": 1.221,
+            "p95": 3.119,
+            "noise": 0.127
+          },
+          "result": "same",
+          "gain": 0.06076923076923069,
+          "noise": 0.3905
+        }
+      },
+      "growth": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "heap": [
+        19,
+        19
+      ]
+    },
+    "sticker-grid-fling": {
+      "tracks": {
+        "dropped": {
+          "track": "dropped",
+          "before": {
+            "median": 0,
+            "p95": 0,
+            "noise": 0
+          },
+          "after": {
+            "median": 0,
+            "p95": 0,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0
+        },
+        "energy": {
+          "track": "energy",
+          "before": {
+            "median": 1.543,
+            "p95": 1.81,
+            "noise": 0.1325
+          },
+          "after": {
+            "median": 1.564,
+            "p95": 1.725,
+            "noise": 0.2863
+          },
+          "result": "same",
+          "gain": -0.013609850939727997,
+          "noise": 0.2863
+        },
+        "gpu": {
+          "track": "gpu",
+          "before": {
+            "median": 0.879,
+            "p95": 0.915,
+            "noise": 0.0602
+          },
+          "after": {
+            "median": 0.885,
+            "p95": 0.897,
+            "noise": 0.0478
+          },
+          "result": "same",
+          "gain": -0.006825938566553003,
+          "noise": 0.0602
+        },
+        "instructions": {
+          "track": "instructions",
+          "before": {
+            "median": 9.783,
+            "p95": 9.79,
+            "noise": 0.0025
+          },
+          "after": {
+            "median": 9.742,
+            "p95": 9.774,
+            "noise": 0.0072
+          },
+          "result": "same",
+          "gain": 0.004190943473372011,
+          "noise": 0.0072
+        },
+        "memory": {
+          "track": "memory",
+          "before": {
+            "median": 222.813,
+            "p95": 224.454,
+            "noise": 0.022
+          },
+          "after": {
+            "median": 225.064,
+            "p95": 236.376,
+            "noise": 0.0279
+          },
+          "result": "same",
+          "gain": -0.010102642125908279,
+          "noise": 0.0279
+        },
+        "mirror": {
+          "track": "mirror",
+          "before": {
+            "median": 1.287,
+            "p95": 1.287,
+            "noise": 0
+          },
+          "after": {
+            "median": 1.115,
+            "p95": 1.115,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.13364413364413363
+        },
+        "settled-memory": {
+          "track": "settled-memory",
+          "before": {
+            "median": 225.2,
+            "p95": 225.3,
+            "noise": 0.0016
+          },
+          "after": {
+            "median": 226.0,
+            "p95": 226.1,
+            "noise": 0.0016
+          },
+          "result": "same",
+          "gain": -0.00355239786856143,
+          "noise": 0.0016
+        },
+        "submissions": {
+          "track": "submissions",
+          "before": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "after": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.0
+        },
+        "time": {
+          "track": "time",
+          "before": {
+            "median": 1.965,
+            "p95": 3.634,
+            "noise": 0.1902
+          },
+          "after": {
+            "median": 1.863,
+            "p95": 3.414,
+            "noise": 0.1117
+          },
+          "result": "same",
+          "gain": 0.051908396946564905,
+          "noise": 0.1902
+        }
+      },
+      "growth": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0.0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "heap": [
+        79,
+        79
+      ]
+    },
+    "chat-fling-live": {
+      "tracks": {
+        "dropped": {
+          "track": "dropped",
+          "before": {
+            "median": 0,
+            "p95": 0,
+            "noise": 0
+          },
+          "after": {
+            "median": 0,
+            "p95": 0,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0
+        },
+        "energy": {
+          "track": "energy",
+          "before": {
+            "median": 2.597,
+            "p95": 3.581,
+            "noise": 0.1059
+          },
+          "after": {
+            "median": 2.84,
+            "p95": 3.3,
+            "noise": 0.0782
+          },
+          "result": "same",
+          "gain": -0.09356950327300728,
+          "noise": 0.1059
+        },
+        "gpu": {
+          "track": "gpu",
+          "before": {
+            "median": 2.182,
+            "p95": 2.536,
+            "noise": 0.53
+          },
+          "after": {
+            "median": 2.119,
+            "p95": 2.253,
+            "noise": 0.2229
+          },
+          "result": "same",
+          "gain": 0.02887259395050401,
+          "noise": 0.53
+        },
+        "instructions": {
+          "track": "instructions",
+          "before": {
+            "median": 14.071,
+            "p95": 14.728,
+            "noise": 0.0158
+          },
+          "after": {
+            "median": 14.063,
+            "p95": 14.112,
+            "noise": 0.0123
+          },
+          "result": "same",
+          "gain": 0.0005685452348801467,
+          "noise": 0.0158
+        },
+        "memory": {
+          "track": "memory",
+          "before": {
+            "median": 312.345,
+            "p95": 315.97,
+            "noise": 0.0275
+          },
+          "after": {
+            "median": 315.533,
+            "p95": 331.251,
+            "noise": 0.0134
+          },
+          "result": "same",
+          "gain": -0.010206662504602226,
+          "noise": 0.0275
+        },
+        "mirror": {
+          "track": "mirror",
+          "before": {
+            "median": 1.662,
+            "p95": 1.662,
+            "noise": 0
+          },
+          "after": {
+            "median": 1.633,
+            "p95": 1.633,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.017448856799037293
+        },
+        "settled-memory": {
+          "track": "settled-memory",
+          "before": {
+            "median": 306.6,
+            "p95": 329.3,
+            "noise": 0.008
+          },
+          "after": {
+            "median": 308.5,
+            "p95": 324.4,
+            "noise": 0.0034
+          },
+          "result": "same",
+          "gain": -0.006196999347684251,
+          "noise": 0.008
+        },
+        "submissions": {
+          "track": "submissions",
+          "before": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "after": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.0
+        },
+        "time": {
+          "track": "time",
+          "before": {
+            "median": 1.825,
+            "p95": 4.195,
+            "noise": 0.1526
+          },
+          "after": {
+            "median": 1.78,
+            "p95": 4.028,
+            "noise": 0.0376
+          },
+          "result": "same",
+          "gain": 0.024657534246575352,
+          "noise": 0.1526
+        }
+      },
+      "growth": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "heap": [
+        96,
+        94
+      ]
+    },
+    "media-grid-fling": {
+      "tracks": {
+        "dropped": {
+          "track": "dropped",
+          "before": {
+            "median": 2,
+            "p95": 2,
+            "noise": 0
+          },
+          "after": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.5
+        },
+        "energy": {
+          "track": "energy",
+          "before": {
+            "median": 29.374,
+            "p95": 29.96,
+            "noise": 0.0152
+          },
+          "after": {
+            "median": 29.844,
+            "p95": 30.085,
+            "noise": 0.0285
+          },
+          "result": "same",
+          "gain": -0.016000544699394048,
+          "noise": 0.0285
+        },
+        "gpu": {
+          "track": "gpu",
+          "before": {
+            "median": 2.849,
+            "p95": 2.881,
+            "noise": 0.0396
+          },
+          "after": {
+            "median": 2.91,
+            "p95": 2.954,
+            "noise": 0.0533
+          },
+          "result": "same",
+          "gain": -0.02141102141102147,
+          "noise": 0.0533
+        },
+        "idle": {
+          "track": "idle",
+          "before": {
+            "median": 0.017,
+            "p95": 0.017,
+            "noise": 0
+          },
+          "after": {
+            "median": 0.017,
+            "p95": 0.017,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.0
+        },
+        "instructions": {
+          "track": "instructions",
+          "before": {
+            "median": 117.761,
+            "p95": 118.019,
+            "noise": 0.0028
+          },
+          "after": {
+            "median": 118.864,
+            "p95": 118.972,
+            "noise": 0.0026
+          },
+          "result": "same",
+          "gain": -0.009366428613887479,
+          "noise": 0.0028
+        },
+        "memory": {
+          "track": "memory",
+          "before": {
+            "median": 392.767,
+            "p95": 398.923,
+            "noise": 0.0248
+          },
+          "after": {
+            "median": 377.704,
+            "p95": 387.657,
+            "noise": 0.0331
+          },
+          "result": "win",
+          "gain": 0.03835098162523831,
+          "noise": 0.0331
+        },
+        "mirror": {
+          "track": "mirror",
+          "before": {
+            "median": 1.109,
+            "p95": 1.109,
+            "noise": 0
+          },
+          "after": {
+            "median": 0.957,
+            "p95": 0.957,
+            "noise": 0
+          },
+          "result": "win",
+          "gain": 0.13706041478809738
+        },
+        "settled-memory": {
+          "track": "settled-memory",
+          "before": {
+            "median": 396.8,
+            "p95": 397.3,
+            "noise": 0.0027
+          },
+          "after": {
+            "median": 379.1,
+            "p95": 379.9,
+            "noise": 0.0065
+          },
+          "result": "win",
+          "gain": 0.04460685483870963,
+          "noise": 0.0065
+        },
+        "submissions": {
+          "track": "submissions",
+          "before": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "after": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.0
+        },
+        "time": {
+          "track": "time",
+          "before": {
+            "median": 1.877,
+            "p95": 3.877,
+            "noise": 0.154
+          },
+          "after": {
+            "median": 1.725,
+            "p95": 3.613,
+            "noise": 0.1472
+          },
+          "result": "same",
+          "gain": 0.08098028769312726,
+          "noise": 0.154
+        }
+      },
+      "growth": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "heap": [
+        156,
+        152
+      ]
+    }
+  },
+  "repeat": {
+    "media-grid-fling": {
+      "tracks": {
+        "dropped": {
+          "track": "dropped",
+          "before": {
+            "median": 0,
+            "p95": 0,
+            "noise": 0
+          },
+          "after": {
+            "median": 0,
+            "p95": 0,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0
+        },
+        "energy": {
+          "track": "energy",
+          "before": {
+            "median": 30.355,
+            "p95": 31.349,
+            "noise": 0.0661
+          },
+          "after": {
+            "median": 30.295,
+            "p95": 30.75,
+            "noise": 0.0498
+          },
+          "result": "same",
+          "gain": 0.0019766101136550196,
+          "noise": 0.0661
+        },
+        "gpu": {
+          "track": "gpu",
+          "before": {
+            "median": 3.083,
+            "p95": 3.127,
+            "noise": 0.0503
+          },
+          "after": {
+            "median": 3.095,
+            "p95": 3.112,
+            "noise": 0.0194
+          },
+          "result": "same",
+          "gain": -0.0038923126824521592,
+          "noise": 0.0503
+        },
+        "idle": {
+          "track": "idle",
+          "before": {
+            "median": 0.017,
+            "p95": 0.017,
+            "noise": 0
+          },
+          "after": {
+            "median": 0.017,
+            "p95": 0.017,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.0
+        },
+        "instructions": {
+          "track": "instructions",
+          "before": {
+            "median": 118.888,
+            "p95": 119.122,
+            "noise": 0.0069
+          },
+          "after": {
+            "median": 118.642,
+            "p95": 119.173,
+            "noise": 0.0047
+          },
+          "result": "same",
+          "gain": 0.00206917434896714,
+          "noise": 0.0069
+        },
+        "memory": {
+          "track": "memory",
+          "before": {
+            "median": 391.657,
+            "p95": 398.736,
+            "noise": 0.0141
+          },
+          "after": {
+            "median": 375.142,
+            "p95": 381.532,
+            "noise": 0.0106
+          },
+          "result": "win",
+          "gain": 0.04216699816420999,
+          "noise": 0.0141
+        },
+        "mirror": {
+          "track": "mirror",
+          "before": {
+            "median": 0.837,
+            "p95": 0.837,
+            "noise": 0
+          },
+          "after": {
+            "median": 0.769,
+            "p95": 0.769,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.08124253285543603
+        },
+        "settled-memory": {
+          "track": "settled-memory",
+          "before": {
+            "median": 388.8,
+            "p95": 423.9,
+            "noise": 0.0109
+          },
+          "after": {
+            "median": 370.9,
+            "p95": 409.5,
+            "noise": 0.0181
+          },
+          "result": "win",
+          "gain": 0.046039094650205836,
+          "noise": 0.0181
+        },
+        "submissions": {
+          "track": "submissions",
+          "before": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "after": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.0
+        },
+        "time": {
+          "track": "time",
+          "before": {
+            "median": 1.735,
+            "p95": 3.308,
+            "noise": 0.1036
+          },
+          "after": {
+            "median": 1.62,
+            "p95": 3.096,
+            "noise": 0.1023
+          },
+          "result": "same",
+          "gain": 0.06628242074927948,
+          "noise": 0.1036
+        }
+      },
+      "growth": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "heap": [
+        163,
+        156
+      ]
+    },
+    "chatlist-hover-sweep": {
+      "tracks": {
+        "dropped": {
+          "track": "dropped",
+          "before": {
+            "median": 0,
+            "p95": 0,
+            "noise": 0
+          },
+          "after": {
+            "median": 0,
+            "p95": 0,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0
+        },
+        "energy": {
+          "track": "energy",
+          "before": {
+            "median": 0.767,
+            "p95": 1.102,
+            "noise": 0.3861
+          },
+          "after": {
+            "median": 0.886,
+            "p95": 0.96,
+            "noise": 0.2945
+          },
+          "result": "same",
+          "gain": -0.15514993481095174,
+          "noise": 0.3861
+        },
+        "gpu": {
+          "track": "gpu",
+          "before": {
+            "median": 1.178,
+            "p95": 1.204,
+            "noise": 0.0628
+          },
+          "after": {
+            "median": 1.141,
+            "p95": 1.15,
+            "noise": 0.0278
+          },
+          "result": "same",
+          "gain": 0.031409168081493966,
+          "noise": 0.0628
+        },
+        "idle": {
+          "track": "idle",
+          "before": {
+            "median": 0.117,
+            "p95": 0.117,
+            "noise": 0
+          },
+          "after": {
+            "median": 0.117,
+            "p95": 0.117,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.0
+        },
+        "instructions": {
+          "track": "instructions",
+          "before": {
+            "median": 4.896,
+            "p95": 4.913,
+            "noise": 0.0043
+          },
+          "after": {
+            "median": 5.008,
+            "p95": 5.012,
+            "noise": 0.0021
+          },
+          "result": "worse",
+          "gain": -0.02287581699346397,
+          "noise": 0.0043
+        },
+        "memory": {
+          "track": "memory",
+          "before": {
+            "median": 145.892,
+            "p95": 154.736,
+            "noise": 0.0042
+          },
+          "after": {
+            "median": 144.095,
+            "p95": 144.282,
+            "noise": 0.0046
+          },
+          "result": "same",
+          "gain": 0.012317330628135892,
+          "noise": 0.0046
+        },
+        "mirror": {
+          "track": "mirror",
+          "before": {
+            "median": 0.66,
+            "p95": 0.66,
+            "noise": 0
+          },
+          "after": {
+            "median": 0.667,
+            "p95": 0.667,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": -0.010606060606060508
+        },
+        "settled-memory": {
+          "track": "settled-memory",
+          "before": {
+            "median": 146.1,
+            "p95": 156.2,
+            "noise": 0.0
+          },
+          "after": {
+            "median": 144.3,
+            "p95": 144.3,
+            "noise": 0.0
+          },
+          "result": "same",
+          "gain": 0.012320328542094305,
+          "noise": 0.0
+        },
+        "submissions": {
+          "track": "submissions",
+          "before": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "after": {
+            "median": 1,
+            "p95": 1,
+            "noise": 0
+          },
+          "result": "same",
+          "gain": 0.0
+        },
+        "time": {
+          "track": "time",
+          "before": {
+            "median": 1.303,
+            "p95": 3.375,
+            "noise": 0.3247
+          },
+          "after": {
+            "median": 1.308,
+            "p95": 3.436,
+            "noise": 0.0647
+          },
+          "result": "same",
+          "gain": -0.0038372985418266836,
+          "noise": 0.3247
+        }
+      },
+      "growth": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "heap": [
+        19,
+        19
+      ]
+    }
+  }
+}
