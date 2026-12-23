@@ -1,6 +1,17 @@
 import Foundation
 import LoomCore
 
+enum LoomGlassMemberChange: Equatable {
+    case keep
+    case redraw(CGRect)
+    case move(from: CGRect?)
+
+    static func next(to frame: CGRect, placed: CGRect, held: CGRect?, redraws: Bool) -> Self {
+        guard frame == placed else { return .move(from: placed.isNull ? nil : held ?? placed) }
+        return redraws ? .redraw(held ?? frame) : .keep
+    }
+}
+
 enum LoomGlassMemberStep: Equatable {
     case settle(CGRect)
     case follow(from: CGRect?)
@@ -37,6 +48,21 @@ enum LoomGlassMemberPress {
             moved.y += shift.content.y
         }
         return anchors
+    }
+
+    static func unpressedFrame<Layer: LoomGlassNeighbor>(of glass: Layer, in group: Layer, shiftOfPressed: (Layer) -> CGPoint?) -> CGRect where Layer.Related == Layer {
+        var frame = glass.bounds
+        var space = glass
+        var current: Layer? = glass
+        while let layer = current, layer !== group, let parent = layer.superlayer {
+            if let shift = shiftOfPressed(layer) {
+                if space !== layer { frame = space.convert(frame, to: layer) }
+                frame = frame.offsetBy(dx: shift.x, dy: shift.y)
+                space = parent
+            }
+            current = parent
+        }
+        return space === group ? frame : space.convert(frame, to: group)
     }
 
     static func scaled(_ frame: CGRect, by scale: CGFloat, around anchor: CGPoint) -> CGRect {

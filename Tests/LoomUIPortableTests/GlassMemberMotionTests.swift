@@ -9,6 +9,24 @@ final class GlassMemberMotionTests: XCTestCase {
         LoomGlassMemberStep.next(to: new, from: held, initialFrame: initialFrame, start: start, now: 10, visible: { shown })
     }
 
+    private func change(to frame: CGRect, placed: CGRect, held: CGRect? = nil, redraws: Bool = false) -> LoomGlassMemberChange {
+        LoomGlassMemberChange.next(to: frame, placed: placed, held: held, redraws: redraws)
+    }
+
+    func testAMovedMemberStartsFromWhereItIsHeld() {
+        XCTAssertEqual(change(to: new, placed: .null), .move(from: nil))
+        XCTAssertEqual(change(to: new, placed: old), .move(from: old))
+        XCTAssertEqual(change(to: new, placed: old, held: shown), .move(from: shown))
+        XCTAssertEqual(change(to: new, placed: old, held: shown, redraws: true), .move(from: shown))
+    }
+
+    func testAMemberInPlaceIsDrawnAgainOnlyForANewGlass() {
+        XCTAssertEqual(change(to: new, placed: new), .keep)
+        XCTAssertEqual(change(to: new, placed: new, held: old), .keep)
+        XCTAssertEqual(change(to: new, placed: new, redraws: true), .redraw(new))
+        XCTAssertEqual(change(to: new, placed: new, held: old, redraws: true), .redraw(old))
+    }
+
     func testANewMemberStartsWhereItsViewIs() {
         XCTAssertEqual(next(from: nil, initialFrame: new, start: 12), .settle(new))
         XCTAssertEqual(next(from: nil, initialFrame: old, start: 9), .follow(from: old))
@@ -20,6 +38,42 @@ final class GlassMemberMotionTests: XCTestCase {
         XCTAssertEqual(next(from: old, start: 10, shown: shown), .follow(from: nil))
         XCTAssertEqual(next(from: old, start: 12), .wait(at: old, moves: false))
         XCTAssertEqual(next(from: old, start: 12, shown: shown), .wait(at: shown, moves: true))
+    }
+
+    private final class Layer: LoomGlassNeighbor {
+        let superlayer: Layer?, origin: CGPoint, bounds: CGRect, press: CGFloat
+        let sublayers: [Layer]? = nil, isHidden = false, opacity: Float = 1, masksToBounds = false, borderWidth: CGFloat = 0, shadowOpacity: Float = 0
+        let isLoomLayer = true, hasGlassMask = false, hasGlassContents = false, glassBackgroundAlpha: CGFloat = 0, onlyShiftsGlass = true, animatesGlass = false
+
+        init(_ origin: CGPoint, _ bounds: CGRect, press: CGFloat = 1, in superlayer: Layer? = nil) {
+            (self.superlayer, self.origin, self.bounds, self.press) = (superlayer, origin, bounds, press)
+        }
+
+        var shift: CGPoint { CGPoint(x: origin.x - bounds.minX, y: origin.y - bounds.minY) }
+
+        func convert(_ rect: CGRect, to layer: Layer?) -> CGRect {
+            guard self !== layer, let superlayer else { return rect }
+            let center = CGPoint(x: origin.x + bounds.width / 2, y: origin.y + bounds.height / 2)
+            return superlayer.convert(LoomGlassMemberPress.scaled(rect.offsetBy(dx: shift.x, dy: shift.y), by: press, around: center), to: layer)
+        }
+    }
+
+    func testAMemberSitsWhereItIsWithoutAnyPress() {
+        let rest = CGRect(x: 60, y: 60, width: 32, height: 16)
+        for pressed in 0..<8 {
+            func press(_ index: Int) -> CGFloat { pressed & (1 << index) == 0 ? 1 : 0.5 }
+            let group = Layer(CGPoint(x: 7, y: 9), CGRect(x: 0, y: 0, width: 400, height: 300))
+            let outer = Layer(CGPoint(x: 40, y: 24), CGRect(x: 8, y: 0, width: 256, height: 128), press: press(0), in: group)
+            let inner = Layer(CGPoint(x: 16, y: 32), CGRect(x: 0, y: 4, width: 128, height: 64), press: press(1), in: outer)
+            let glass = Layer(CGPoint(x: 12, y: 8), CGRect(x: 2, y: 0, width: 32, height: 16), press: press(2), in: inner)
+            XCTAssertEqual(LoomGlassMemberPress.unpressedFrame(of: glass, in: group) { $0.press == 1 ? nil : $0.shift }, rest)
+            XCTAssertEqual(glass.convert(glass.bounds, to: group) == rest, pressed == 0)
+        }
+    }
+
+    func testAPressedGlassWithoutAParentStaysWhereItIs() {
+        let bounds = CGRect(x: 2, y: 0, width: 32, height: 16), glass = Layer(CGPoint(x: 12, y: 8), bounds, press: 0.5)
+        XCTAssertEqual(LoomGlassMemberPress.unpressedFrame(of: glass, in: Layer(.zero, bounds)) { $0.shift }, bounds)
     }
 
     func testAPressScalesEveryMemberAroundThePressedView() {

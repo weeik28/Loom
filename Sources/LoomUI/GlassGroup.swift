@@ -96,31 +96,26 @@ extension Renderer {
         root.pinned.insert(ObjectIdentifier(hl))
         if tier.host.superview !== view { view.addSubview(tier.host) }
         let subs = l.sublayers ?? []
-        if tier.owner?.blends == true {
-            let expected = LoomGlassTierLayoutPlan.blendingInsertIndex(
-                sublayerCount: subs.count,
-                firstContentIndex: subs.firstIndex {
-                    $0 !== hl && !Renderer.isUnderlay($0) && !($0 is LoomBorderLayer) &&
-                        !($0 is LoomShimmerLayer) && !($0 is LoomShimmerBandLayer) && !($0 is LoomShimmerOutsideLayer)
-                }
-            )
-            let current = subs.firstIndex { $0 === hl }
-            if LoomGlassTierLayoutPlan.needsBlendingReorder(currentIndex: current, expectedIndex: expected) {
-                if expected < subs.count { l.insertSublayer(hl, below: subs[expected]) } else { l.addSublayer(hl) }
-            }
-        } else if hl.superlayer !== l || index >= subs.count || subs[index] !== hl {
-            l.insertSublayer(hl, at: UInt32(index))
+        let blends = tier.owner?.blends == true
+        let position = blends
+            ? LoomGlassTierLayoutPlan.blendingPosition(of: hl, in: subs, isContent: Renderer.staysAboveGlass)
+            : LoomGlassTierLayoutPlan.position(of: hl, at: index, in: subs)
+        switch position {
+        case .keep: break
+        case .top: l.addSublayer(hl)
+        case let .at(index): l.insertSublayer(hl, at: UInt32(index))
+        case let .below(index): l.insertSublayer(hl, below: subs[index])
         }
         let size = l.bounds.size
-        guard tier.size != size else {
-            tier.pendingSize = nil
-            return
+        switch LoomGlassTierLayoutPlan.resize(from: tier.size, to: size, blends: blends) {
+        case .keep: tier.pendingSize = nil
+        case .wait: tier.pendingSize = size
+        case .now: layoutGlassTier(tier, size: size)
         }
-        if LoomGlassTierLayoutPlan.shouldDeferResize(blends: tier.owner?.blends == true, currentSize: tier.size, nextSize: size) {
-            tier.pendingSize = size
-        } else {
-            layoutGlassTier(tier, size: size)
-        }
+    }
+
+    private static func staysAboveGlass(_ l: CALayer) -> Bool {
+        !isUnderlay(l) && !(l is LoomBorderLayer) && !(l is LoomShimmerLayer) && !(l is LoomShimmerBandLayer) && !(l is LoomShimmerOutsideLayer)
     }
 
     private func layoutGlassTier(_ tier: LoomGlassTier, size: CGSize) {
@@ -251,22 +246,12 @@ extension Renderer {
     }
 
     static func unpressedGlassFrame(_ layer: CALayer, in group: CALayer) -> CGRect {
-        var frame = layer.bounds
-        var source = layer
-        var current: CALayer? = layer
-        while let candidate = current, candidate !== group {
-            guard let parent = candidate.superlayer else { break }
-            if let pressed = candidate as? LoomLayer, pressed.pressTransform != nil {
-                if source !== pressed { frame = source.convert(frame, to: pressed) }
-                let geometry = LoomGlassPlacementGeometry(pressed)
-                let style = pressed.owner.flatMap { localTransform($0, $0.style, pose: true) } ?? CATransform3DIdentity
-                frame = frame.offsetBy(dx: geometry.origin.x - geometry.bounds.minX + style.m41,
-                                       dy: geometry.origin.y - geometry.bounds.minY + style.m42)
-                source = parent
-            }
-            current = parent
+        LoomGlassMemberPress.unpressedFrame(of: layer, in: group) {
+            guard let pressed = $0 as? LoomLayer, pressed.pressTransform != nil else { return nil }
+            let geometry = LoomGlassPlacementGeometry(pressed)
+            let style = pressed.owner.flatMap { localTransform($0, $0.style, pose: true) } ?? CATransform3DIdentity
+            return CGPoint(x: geometry.origin.x - geometry.bounds.minX + style.m41, y: geometry.origin.y - geometry.bounds.minY + style.m42)
         }
-        return source === group ? frame : source.convert(frame, to: group)
     }
 
     func glassOccluded(_ target: CALayer, frame f: CGRect, in gl: CALayer, tiers: [LoomGlassTier]) -> Bool {
@@ -325,14 +310,16 @@ extension Renderer {
         guard let frame = glassGroupFrame(member, in: tier),
               let layer = member.owner, let group = tier.owner?.layer else { return }
         defer { member.refreshPlacement = false }
-        if frame == member.placed {
-            if member.refreshPlacement {
-                let heldFrame = member.pendingPlacement?.heldFrame ?? frame
-                member.placedLayers = tier.group.place(member.glass, frame: heldFrame, transition: nil)
-            }
+        let held: CGRect?
+        switch LoomGlassMemberChange.next(to: frame, placed: member.placed, held: member.pendingPlacement?.heldFrame, redraws: member.refreshPlacement) {
+        case .keep:
             return
+        case let .redraw(shown):
+            member.placedLayers = tier.group.place(member.glass, frame: shown, transition: nil)
+            return
+        case let .move(from):
+            held = from
         }
-        let held = member.placed.isNull ? nil : member.pendingPlacement?.heldFrame ?? member.placed
         member.pendingPlacement?.work.cancel()
         member.pendingPlacement = nil
         member.placed = frame
